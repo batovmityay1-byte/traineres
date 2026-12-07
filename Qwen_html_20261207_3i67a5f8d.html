@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр речи + English Quest</title>
+<style>
+/* ============================================================
+   ПАЛИТРА SPOTIFY × PITCHFORK "INSIDE DISCOVERY"
+   #8EE4AF — яркий мятный
+   #EDF5E1 — кремово-зелёный (почти белый)
+   #5CDB95 — насыщенный зелёный
+   #907163 — приглушённый коричнево-розовый
+   #379683 — глубокий teal
+   #E8553D — кораллово-красный (акцентный, как "Inside Discovery")
+   #0A0A0F — почти чёрный фон со звёздами
+   ============================================================ */
+:root{
+  --bg:        #0a0a0f;
+  --bg-soft:   #111118;
+  --surface:   #16161f;
+  --surface-2: #1c1c27;
+  --line:      rgba(237,245,225,.08);
+  --line-2:    rgba(237,245,225,.14);
+
+  --txt:       #EDF5E1;
+  --txt-dim:   #b8c4a8;
+  --txt-mute:  #7a8572;
+
+  --coral:     #E8553D;
+  --coral-soft:#c94836;
+  --mint:      #8EE4AF;
+  --green:     #5CDB95;
+  --teal:      #379683;
+  --taupe:     #907163;
+  --cream:     #EDF5E1;
+
+  --r-lg: 22px;
+  --r-md: 14px;
+  --r-sm: 10px;
+
+  --shadow:    0 20px 50px -26px rgba(0,0,0,.95);
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  line-height:1.6;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  /* Звёздное небо — три слоя точек разного размера */
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(237,245,225,.5), transparent),
+    radial-gradient(1px 1px at 40px 70px, rgba(142,228,175,.4), transparent),
+    radial-gradient(1.5px 1.5px at 90px 40px, rgba(237,245,225,.6), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(142,228,175,.3), transparent),
+    radial-gradient(1.2px 1.2px at 160px 30px, rgba(237,245,225,.5), transparent),
+    radial-gradient(1px 1px at 200px 60px, rgba(142,228,175,.4), transparent),
+    radial-gradient(1.5px 1.5px at 250px 20px, rgba(237,245,225,.55), transparent),
+    radial-gradient(1px 1px at 300px 90px, rgba(142,228,175,.35), transparent),
+    radial-gradient(1.2px 1.2px at 340px 50px, rgba(237,245,225,.45), transparent),
+    radial-gradient(1px 1px at 380px 70px, rgba(142,228,175,.4), transparent),
+    radial-gradient(1.5px 1.5px at 420px 30px, rgba(237,245,225,.6), transparent),
+    radial-gradient(1px 1px at 470px 80px, rgba(142,228,175,.35), transparent),
+    radial-gradient(1.2px 1.2px at 510px 40px, rgba(237,245,225,.5), transparent),
+    radial-gradient(1px 1px at 560px 60px, rgba(142,228,175,.4), transparent),
+    radial-gradient(1.5px 1.5px at 610px 20px, rgba(237,245,225,.55), transparent),
+    radial-gradient(1px 1px at 660px 90px, rgba(142,228,175,.3), transparent),
+    radial-gradient(1.2px 1.2px at 710px 50px, rgba(237,245,225,.45), transparent),
+    radial-gradient(1px 1px at 760px 70px, rgba(142,228,175,.4), transparent),
+    radial-gradient(1.5px 1.5px at 810px 30px, rgba(237,245,225,.6), transparent),
+    radial-gradient(1px 1px at 860px 80px, rgba(142,228,175,.35), transparent),
+    radial-gradient(1.2px 1.2px at 910px 40px, rgba(237,245,225,.5), transparent),
+    radial-gradient(1px 1px at 960px 60px, rgba(142,228,175,.4), transparent),
+    radial-gradient(1.5px 1.5px at 1010px 20px, rgba(237,245,225,.55), transparent),
+    radial-gradient(1px 1px at 1060px 90px, rgba(142,228,175,.3), transparent),
+    radial-gradient(1.2px 1.2px at 1110px 50px, rgba(237,245,225,.45), transparent),
+    radial-gradient(1px 1px at 1160px 70px, rgba(142,228,175,.4), transparent),
+    radial-gradient(1.5px 1.5px at 1210px 30px, rgba(237,245,225,.6), transparent),
+    radial-gradient(1px 1px at 1260px 80px, rgba(142,228,175,.35), transparent),
+    radial-gradient(1.2px 1.2px at 1310px 40px, rgba(237,245,225,.5), transparent),
+    radial-gradient(1px 1px at 1360px 60px, rgba(142,228,175,.4), transparent);
+  background-size: 1400px 120px;
+  background-attachment: fixed;
+}
+
+/* Аккуратный скроллбар */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#2a2a35;border-radius:10px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ============================================================
+   ВЕРХНЯЯ ПАНЕЛЬ
+   ============================================================ */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(10,10,15,.85);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+
+.header{
+  max-width:820px; margin:0 auto;
+  padding:16px 22px 12px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; flex-wrap:wrap;
+}
+
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{
+  width:42px;height:42px;flex:none;border-radius:12px;
+  display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(140deg,var(--coral),var(--coral-soft));
+  box-shadow:0 10px 24px -12px rgba(232,85,61,.9);
+  color:var(--cream);
+}
+.brand h1{font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.1;color:var(--coral)}
+.brand p{font-size:11px;color:var(--txt-mute);margin-top:2px}
+
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.chip{
+  display:flex;align-items:center;gap:5px;
+  padding:5px 11px;border-radius:999px;
+  font-size:11.5px;font-weight:600;
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--txt-mute);
+  transition:all .35s var(--ease);
+}
+.chip .dot{font-size:11px;opacity:.7}
+.chip.done{
+  background:rgba(142,228,175,.12);
+  border-color:rgba(142,228,175,.4);
+  color:var(--mint);
+}
+.chip.done .dot{opacity:1}
+
+.streak{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 13px;border-radius:999px;
+  background:linear-gradient(140deg,rgba(232,85,61,.18),rgba(144,113,99,.12));
+  border:1px solid rgba(232,85,61,.35);
+  cursor:help;transition:transform .3s var(--ease),border-color .3s;
+}
+.streak:hover{transform:translateY(-1px);border-color:rgba(232,85,61,.65)}
+.streak .flame{font-size:19px;filter:drop-shadow(0 0 10px rgba(232,85,61,.5));animation:breathe 3.2s ease-in-out infinite}
+.streak .num{font-size:17px;font-weight:800;color:var(--coral);line-height:1;font-variant-numeric:tabular-nums}
+.streak .cap{font-size:9.5px;color:var(--txt-mute);text-transform:uppercase;letter-spacing:.6px}
+.streak.bump{animation:bump .8s var(--ease)}
+
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes bump{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.18);box-shadow:0 0 34px -6px rgba(232,85,61,.75)}
+  100%{transform:scale(1)}
+}
+
+.sound{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 8px 4px 4px}
+.sound button{
+  width:28px;height:28px;flex:none;border:none;border-radius:50%;
+  background:transparent;color:var(--txt-dim);cursor:pointer;font-size:14px;
+  display:grid;place-items:center;transition:.2s;
+}
+.sound button:hover{background:var(--surface-2);color:var(--txt)}
+.sound input[type=range]{width:62px;accent-color:var(--coral);cursor:pointer}
+
+.tabs{
+  max-width:820px;margin:0 auto;padding:0 22px 14px;
+  display:flex;gap:6px;
+}
+.tab{
+  flex:1;padding:10px 12px;border:1px solid transparent;border-radius:12px;
+  background:transparent;color:var(--txt-dim);
+  font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  transition:all .25s var(--ease);white-space:nowrap;
+}
+.tab:hover{background:var(--surface);color:var(--txt)}
+.tab.active{
+  background:linear-gradient(140deg,rgba(232,85,61,.22),rgba(144,113,99,.12));
+  border-color:rgba(232,85,61,.5);
+  color:var(--coral);
+  box-shadow:0 10px 24px -18px rgba(232,85,61,.9);
+}
+
+/* ============================================================
+   КОНТЕЙНЕР / КАРТОЧКИ
+   ============================================================ */
+.container{max-width:820px;margin:0 auto;padding:22px 22px 60px}
+
+.pane{display:none}
+.pane.active{display:block;animation:rise .35s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{
+  background:linear-gradient(180deg,var(--surface),var(--bg-soft));
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+}
+.card h2{
+  font-size:17px;font-weight:800;letter-spacing:-.3px;
+  margin-bottom:6px;display:flex;align-items:center;gap:8px;
+  color:var(--coral);
+}
+.lead{font-size:12.5px;color:var(--txt-mute);margin-bottom:14px;line-height:1.6}
+
+/* ============================================================
+   КНОПКИ
+   ============================================================ */
+.btn{
+  font:inherit;font-size:13.5px;font-weight:600;
+  padding:10px 16px;border:1px solid transparent;border-radius:12px;
+  cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  transition:transform .15s var(--ease),background .2s,border-color .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.btn-primary{background:linear-gradient(140deg,var(--coral),var(--coral-soft));color:var(--cream);box-shadow:0 12px 26px -18px rgba(232,85,61,1)}
+.btn-primary:hover{box-shadow:0 14px 30px -16px rgba(232,85,61,1)}
+.btn-mint{background:linear-gradient(140deg,var(--green),var(--teal));color:#06231a;box-shadow:0 12px 26px -18px rgba(92,219,149,1)}
+.btn-mint:hover{box-shadow:0 14px 30px -16px rgba(92,219,149,1)}
+.btn-coral{background:rgba(232,85,61,.14);border-color:rgba(232,85,61,.35);color:var(--coral)}
+.btn-coral:hover{background:rgba(232,85,61,.22)}
+.btn-ghost{background:var(--surface-2);border-color:var(--line);color:var(--txt-dim)}
+.btn-ghost:hover{border-color:var(--line-2);color:var(--txt)}
+.btn-lg{padding:13px 24px;font-size:15px;border-radius:14px}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:9px}
+
+.row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+
+/* ============================================================
+   ТАЙМЕРЫ И РЕЧЬ
+   ============================================================ */
+.timer{
+  font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  font-size:clamp(44px,13vw,62px);font-weight:700;letter-spacing:-2px;
+  text-align:center;margin:14px 0 6px;
+  font-variant-numeric:tabular-nums;
+  color:var(--txt);opacity:.85;
+  transition:color .3s,text-shadow .3s,opacity .3s;
+}
+.timer.live{color:var(--mint);text-shadow:0 0 34px rgba(142,228,175,.25);opacity:1}
+.timer.warn{color:var(--coral);text-shadow:0 0 34px rgba(232,85,61,.3);opacity:1}
+.timer.zero{color:var(--coral);opacity:.85}
+
+.topic{
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-left:3px solid var(--coral);
+  border-radius:var(--r-md);
+  padding:18px;text-align:center;
+  font-size:16px;font-weight:600;
+  min-height:78px;display:grid;place-items:center;
+}
+
+.fillers{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.fillers .label{font-size:12px;color:var(--txt-mute)}
+.fillers .val{font-size:26px;font-weight:800;color:var(--coral);min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+
+.object{
+  background:var(--surface-2);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:22px;text-align:center;
+  min-height:172px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .35s,box-shadow .35s,background .35s;
+}
+.object.live{border-color:rgba(232,85,61,.5);box-shadow:0 0 40px -18px rgba(232,85,61,.7)}
+.object.done{border-color:rgba(142,228,175,.45)}
+.object .emoji{font-size:clamp(62px,18vw,88px);line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.object .name{font-size:19px;font-weight:700;color:var(--cream)}
+.object .hint{font-size:12px;color:var(--txt-mute)}
+
+.plan{
+  background:rgba(232,85,61,.06);
+  border:1px dashed rgba(232,85,61,.28);
+  border-radius:var(--r-md);padding:13px 16px;margin-bottom:14px;
+  font-size:12.5px;color:var(--txt-dim);
+}
+.plan b{display:block;color:var(--coral);font-size:12.5px;margin-bottom:5px;font-weight:700}
+.plan ol{padding-left:18px}
+.plan li{margin:2px 0}
+
+/* ============================================================
+   ENGLISH QUEST — СЛОЖНЫЕ УПРАЖНЕНИЯ
+   ============================================================ */
+.quest-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.quest-lvl{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--coral)}
+.quest-cnt{font-size:12px;color:var(--txt-mute);font-variant-numeric:tabular-nums}
+.quest-diff{
+  font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  padding:3px 8px;border-radius:6px;
+  background:rgba(142,228,175,.12);color:var(--mint);border:1px solid rgba(142,228,175,.3);
+}
+
+.bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar>i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--coral),var(--taupe));
+  box-shadow:0 0 16px -2px rgba(232,85,61,.8);
+  transition:width .55s var(--ease);
+}
+
+.ex{
+  background:var(--surface-2);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:22px;
+  animation:slide .4s var(--ease);
+}
+@keyframes slide{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+
+.ex-label{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--coral);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ex-label .lvl{color:var(--mint)}
+
+.ex-q{font-size:17px;font-weight:600;margin:12px 0;color:var(--cream)}
+.ex-q.big{font-size:26px;text-align:center;letter-spacing:-.4px;color:var(--cream)}
+.ex-q.sentence{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;text-align:center;font-size:17px;color:var(--cream)}
+
+.reading{
+  background:var(--surface);
+  border-left:3px solid var(--coral);
+  border-radius:var(--r-sm);
+  padding:16px 18px;margin:12px 0 14px;
+  font-size:14.5px;line-height:1.85;color:var(--txt);
+  max-height:320px;overflow-y:auto;
+}
+.reading p{margin-bottom:10px}
+.reading p:last-child{margin-bottom:0}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.opt{
+  font:inherit;font-size:13.5px;font-weight:500;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-sm);padding:13px 14px;color:var(--txt);
+  cursor:pointer;text-align:left;
+  transition:all .2s var(--ease);
+  line-height:1.5;
+}
+.opt:hover:not(:disabled){border-color:var(--coral);transform:translateY(-1px);background:var(--bg-soft)}
+.opt:disabled{cursor:default}
+.opt.ok{background:rgba(142,228,175,.12);border-color:rgba(142,228,175,.55);color:var(--mint);font-weight:700}
+.opt.no{background:rgba(232,85,61,.12);border-color:rgba(232,85,61,.5);color:var(--coral)}
+
+.audio{
+  width:68px;height:68px;border:none;border-radius:50%;
+  background:linear-gradient(140deg,var(--coral),var(--coral-soft));
+  color:var(--cream);font-size:28px;cursor:pointer;display:grid;place-items:center;margin:8px auto;
+  box-shadow:0 14px 30px -16px rgba(232,85,61,1);
+  transition:transform .2s var(--ease);
+}
+.audio:hover{transform:scale(1.06)}
+.audio:active{transform:scale(.96)}
+
+.para{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;margin-bottom:12px}
+.para .n{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.para p{font-size:13.5px;line-height:1.75;margin-bottom:10px;color:var(--txt)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.hchip{
+  font:inherit;font-size:12px;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:99px;padding:6px 12px;
+  color:var(--txt-dim);cursor:pointer;transition:all .2s var(--ease);
+}
+.hchip:hover:not(:disabled){border-color:var(--coral);color:var(--txt)}
+.hchip.sel{background:rgba(232,85,61,.2);border-color:var(--coral);color:var(--coral);font-weight:600}
+.hchip.ok{background:rgba(142,228,175,.15);border-color:rgba(142,228,175,.6);color:var(--mint)}
+.hchip.no{background:rgba(232,85,61,.14);border-color:rgba(232,85,61,.55);color:var(--coral)}
+
+.tf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;margin-bottom:8px}
+.tf span{flex:1;min-width:190px;font-size:13.5px;color:var(--txt)}
+.tf .pair{display:flex;gap:6px}
+.tfb{font:inherit;font-size:11.5px;font-weight:700;background:var(--surface-2);border:1px solid var(--line);
+     border-radius:8px;padding:6px 12px;color:var(--txt-dim);cursor:pointer;transition:all .2s var(--ease);letter-spacing:.3px}
+.tfb:hover:not(:disabled){border-color:var(--coral)}
+.tfb.sel{background:rgba(232,85,61,.2);border-color:var(--coral);color:var(--coral)}
+.tfb.ok{background:rgba(142,228,175,.15);border-color:rgba(142,228,175,.6);color:var(--mint)}
+.tfb.no{background:rgba(232,85,61,.14);border-color:rgba(232,85,61,.55);color:var(--coral)}
+
+.fb{margin-top:14px;padding:12px 14px;border-radius:var(--r-sm);font-size:13.5px;font-weight:600;display:none;line-height:1.6}
+.fb.show{display:block;animation:rise .3s var(--ease)}
+.fb.ok{background:rgba(142,228,175,.1);border-left:3px solid var(--mint);color:var(--mint)}
+.fb.no{background:rgba(232,85,61,.1);border-left:3px solid var(--coral);color:var(--coral)}
+
+.next{display:none;text-align:center;margin-top:16px}
+.next.show{display:block}
+
+.center{text-align:center;padding:26px 12px}
+.center .big{font-size:64px;margin-bottom:12px;display:block}
+.center h3{font-size:22px;margin-bottom:10px;letter-spacing:-.3px;color:var(--coral)}
+.center p{color:var(--txt-dim);font-size:13.5px;margin-bottom:12px;line-height:1.6}
+.trophy{animation:pop .7s var(--ease)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+
+.scores{display:flex;justify-content:center;gap:26px;margin:18px 0;flex-wrap:wrap}
+.score b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.score span{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--txt-mute)}
+
+.muted{color:var(--txt-mute);font-size:12.5px}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width:600px){
+  .header{padding:12px 14px 8px}
+  .tabs{padding:0 14px 10px}
+  .container{padding:16px 14px 50px}
+  .card{padding:16px;border-radius:16px}
+  .ex{padding:15px}
+  .opts{grid-template-columns:1fr}
+  .brand p{display:none}
+  .sound input[type=range]{width:48px}
+  .tab{font-size:12.5px;padding:9px 8px}
+  .reading{font-size:13.5px;padding:12px 14px}
+  .ex-q.big{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark">🎤</div>
+      <div>
+        <h1>Тренажёр</h1>
+        <p>Речь и английский — каждый день</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="daily">
+        <div class="chip" id="chip-speech"><span class="dot" id="dot-speech">○</span>Речь</div>
+        <div class="chip" id="chip-english"><span class="dot" id="dot-english">○</span>English</div>
+      </div>
+
+      <div class="streak" id="streak" title="Огонёк растёт, когда за день сделаны ОБА задания">
+        <span class="flame">🔥</span>
+        <div>
+          <div class="num" id="streak-num">0</div>
+          <div class="cap">дней</div>
+        </div>
+      </div>
+
+      <div class="sound">
+        <button id="sound-toggle" title="Включить / выключить звук">🔊</button>
+        <input type="range" id="sound-vol" min="0" max="100" value="50" title="Громкость">
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="speech">🎤 Упражнения на речь</button>
+    <button class="tab" data-tab="english">🇬🇧 English Quest</button>
+  </nav>
+</div>
+
+<div class="container">
+
+  <!-- ВКЛАДКА: РЕЧЬ -->
+  <div class="pane active" id="pane-speech">
+
+    <div class="card">
+      <h2>💬 Тема для ответа</h2>
+      <p class="lead">Прочитай задание и говори вслух минуту. Когда таймер дойдёт до нуля — дневная задача «Речь» засчитается.</p>
+
+      <div class="topic" id="topic">Нажми «Новая тема», чтобы начать</div>
+      <div class="timer" id="timer-speech">01:00</div>
+
+      <div class="fillers">
+        <span class="label">Слов-паразитов</span>
+        <span class="val" id="fill-speech">0</span>
+        <button class="btn btn-coral btn-sm" id="fill-speech-plus">+1 сбой</button>
+        <button class="btn btn-ghost btn-sm" id="fill-speech-reset">Сброс</button>
+      </div>
+
+      <div class="row">
+        <button class="btn btn-ghost btn-lg" id="topic-new">🎲 Новая тема</button>
+        <button class="btn btn-mint btn-lg" id="speech-start">▶ Старт</button>
+        <button class="btn btn-ghost btn-lg" id="speech-pause" style="display:none">⏸ Пауза</button>
+        <button class="btn btn-coral btn-lg" id="speech-reset">⏹ Сброс</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🖼️ Опиши предмет</h2>
+      <p class="lead">Смотри на предмет и описывай его вслух минуту. Тоже засчитывает задачу «Речь».</p>
+
+      <div class="plan">
+        <b>План описания</b>
+        <ol>
+          <li>Что это и для чего нужно</li>
+          <li>Внешний вид: форма, цвет, размер, материал</li>
+          <li>Как это работает / как пользоваться</li>
+          <li>Где это можно встретить</li>
+          <li>Личное отношение или интересный факт</li>
+        </ol>
+      </div>
+
+      <div class="object" id="object">
+        <div class="emoji" id="object-emoji">❓</div>
+        <div class="name" id="object-name">Нажми «Новый предмет»</div>
+        <div class="hint" id="object-hint"></div>
+      </div>
+
+      <div class="timer" id="timer-object">01:00</div>
+
+      <div class="fillers">
+        <span class="label">Слов-паразитов</span>
+        <span class="val" id="fill-object">0</span>
+        <button class="btn btn-coral btn-sm" id="fill-object-plus">+1 сбой</button>
+        <button class="btn btn-ghost btn-sm" id="fill-object-reset">Сброс</button>
+      </div>
+
+      <div class="row">
+        <button class="btn btn-ghost btn-lg" id="object-new">🎲 Новый предмет</button>
+        <button class="btn btn-mint btn-lg" id="object-start">▶ Старт</button>
+        <button class="btn btn-ghost btn-lg" id="object-pause" style="display:none">⏸ Пауза</button>
+        <button class="btn btn-coral btn-lg" id="object-reset">⏹ Сброс</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА: ENGLISH -->
+  <div class="pane" id="pane-english">
+    <div class="card">
+      <h2>🇬🇧 English Quest</h2>
+      <div class="quest-top">
+        <div class="quest-lvl" id="quest-lvl">Введение</div>
+        <div class="quest-diff" id="quest-diff">B2–C1</div>
+        <div class="quest-cnt" id="quest-cnt">0 / 7</div>
+      </div>
+      <div class="bar"><i id="quest-bar"></i></div>
+      <div id="quest-body"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   УТИЛИТЫ
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const load = (k, def) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : def; } catch { return def; } };
+const today = () => new Date().toISOString().split('T')[0];
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate()-1); return d.toISOString().split('T')[0]; };
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const shuffle = arr => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => { const d=document.createElement('div'); d.textContent=s; return d.innerHTML; };
+const mmss = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+
+/* ============================================================
+   ЗВУК — мягкий, пентатоника, реверберация
+   ============================================================ */
+const Sound = {
+  ctx:null, master:null, ready:false,
+  enabled: load('soundEnabled', true),
+  volume:  load('soundVolume', 0.5),
+
+  init(){
+    if(this.ctx){ if(this.ctx.state==='suspended') this.ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    this.ctx = new AC();
+    this.master = this.ctx.createGain();
+    this.master.gain.value = this.enabled ? this.volume * 0.7 : 0;
+    const lp = this.ctx.createBiquadFilter();
+    lp.type='lowpass'; lp.frequency.value=2200; lp.Q.value=0.3;
+    this.master.connect(lp); lp.connect(this.ctx.destination);
+    const conv = this.ctx.createConvolver();
+    conv.buffer = this.impulse(1.3, 3);
+    const wet = this.ctx.createGain(); wet.gain.value = 0.2;
+    this.master.connect(conv); conv.connect(wet); wet.connect(this.ctx.destination);
+    this.ready = true;
+  },
+
+  impulse(seconds, decay){
+    const rate=this.ctx.sampleRate, len=Math.floor(rate*seconds);
+    const buf=this.ctx.createBuffer(2,len,rate);
+    for(let ch=0;ch<2;ch++){ const d=buf.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay); }
+    return buf;
+  },
+
+  note(freq,{start=0,dur=0.6,gain=0.14,type='sine'}={}){
+    if(!this.enabled) return;
+    this.init(); if(!this.ready) return;
+    const t0=this.ctx.currentTime+start;
+    const g=this.ctx.createGain();
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(gain,t0+0.06);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    g.connect(this.master);
+    const o1=this.ctx.createOscillator();
+    o1.type=type; o1.frequency.setValueAtTime(freq,t0);
+    o1.connect(g); o1.start(t0); o1.stop(t0+dur+0.05);
+    const g2=this.ctx.createGain(); g2.gain.value=0.35; g2.connect(g);
+    const o2=this.ctx.createOscillator();
+    o2.type='sine'; o2.frequency.setValueAtTime(freq/2,t0); o2.detune.value=4;
+    o2.connect(g2); o2.start(t0); o2.stop(t0+dur+0.05);
+  },
+
+  tick(){    this.note(523.25,{dur:0.22,gain:0.06}); },
+  timeUp(){  [523.25,659.25,783.99].forEach((f,i)=>this.note(f,{start:i*0.13,dur:0.9,gain:0.11})); },
+  correct(){ [659.25,987.77].forEach((f,i)=>this.note(f,{start:i*0.11,dur:0.55,gain:0.11,type:'triangle'})); },
+  wrong(){   [349.23,261.63].forEach((f,i)=>this.note(f,{start:i*0.13,dur:0.5,gain:0.10})); },
+  finish(){  [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.note(f,{start:i*0.14,dur:1.1,gain:0.10,type:'triangle'})); },
+  streak(){  [440,554.37,659.25,880].forEach((f,i)=>this.note(f,{start:i*0.12,dur:1.2,gain:0.10,type:'triangle'})); },
+
+  setVolume(v){ this.volume=v; save('soundVolume',v); if(this.master) this.master.gain.value=this.enabled?v*0.7:0; },
+  toggle(){ this.enabled=!this.enabled; save('soundEnabled',this.enabled); if(this.master) this.master.gain.value=this.enabled?this.volume*0.7:0; if(this.enabled) this.tick(); return this.enabled; }
+};
+
+document.addEventListener('pointerdown',()=>Sound.init(),{once:true});
+
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=0.92;
+  speechSynthesis.speak(u);
+}
+
+/* ============================================================
+   ОГОНЁК
+   ============================================================ */
+let streak = load('streakData',{count:0,lastDate:'',speechDone:false,englishDone:false,countedDate:''});
+
+function streakOnLoad(){
+  const t=today(),y=yesterday();
+  if(streak.lastDate!==t && streak.lastDate!==y){ streak.count=0; streak.speechDone=streak.englishDone=false; }
+  if(streak.lastDate!==t){ streak.speechDone=streak.englishDone=false; }
+  save('streakData',streak); paintStreak(); paintDaily();
+}
+
+function markDone(kind){
+  const key = kind==='speech'?'speechDone':'englishDone';
+  if(streak[key]) return;
+  streak[key]=true; streak.lastDate=today();
+  save('streakData',streak); paintDaily(); tryCountStreak();
+}
+
+function tryCountStreak(){
+  const t=today();
+  if(streak.countedDate===t) return;
+  if(streak.speechDone && streak.englishDone){
+    streak.count++; streak.countedDate=t;
+    save('streakData',streak); paintStreak(true); Sound.streak();
+  }
+}
+
+function paintStreak(animate=false){
+  $('streak-num').textContent=streak.count;
+  if(animate){ const el=$('streak'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+}
+
+function paintDaily(){
+  [['speech','chip-speech','dot-speech'],['english','chip-english','dot-english']].forEach(([kind,chip,dot])=>{
+    const done = kind==='speech'?streak.speechDone:streak.englishDone;
+    $(chip).classList.toggle('done',done); $(dot).textContent=done?'✓':'○';
+  });
+}
+
+/* ============================================================
+   ВКЛАДКИ
+   ============================================================ */
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    $('pane-'+tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============================================================
+   УНИВЕРСАЛЬНЫЙ ТАЙМЕР
+   ============================================================ */
+function makeSpeechTimer(cfg){
+  let left=60,id=null,running=false,paused=false,fillers=0;
+  const paint=()=>{
+    const t=$(cfg.timerEl);
+    t.textContent=mmss(left);
+    t.className='timer'+(left===0?' zero':running?(left<=5?' warn':' live'):'');
+    $(cfg.fillEl).textContent=fillers;
+    $(cfg.startBtn).style.display=running?'none':'inline-flex';
+    $(cfg.pauseBtn).style.display=running?'inline-flex':'none';
+  };
+  const tick=()=>{
+    clearInterval(id);
+    id=setInterval(()=>{
+      left--;
+      if(left<=3 && left>0) Sound.tick();
+      if(left<=0){ clearInterval(id); running=false; left=0; Sound.timeUp(); cfg.onZero?.(fillers); }
+      paint();
+    },1000);
+  };
+  $(cfg.startBtn).addEventListener('click',()=>{
+    Sound.init();
+    if(!paused){ left=60; cfg.onStart?.(); }
+    paused=false; running=true; tick(); paint();
+  });
+  $(cfg.pauseBtn).addEventListener('click',()=>{ paused=true; running=false; clearInterval(id); cfg.onPause?.(); paint(); });
+  $(cfg.resetBtn).addEventListener('click',()=>{ clearInterval(id); running=paused=false; left=60; fillers=0; cfg.onReset?.(); paint(); });
+  $(cfg.plusBtn).addEventListener('click',()=>{ fillers++; paint(); });
+  $(cfg.resetFillBtn).addEventListener('click',()=>{ fillers=0; paint(); });
+  paint();
+}
+
+/* ---------- Темы ---------- */
+const TOPICS=[
+  'Объясни, что такое алгоритм, простыми словами',
+  'Расскажи, как работает фотосинтез',
+  'Почему важно уметь грамотно писать?',
+  'Опиши свой идеальный день',
+  'Что ты знаешь о круговороте воды в природе?',
+  'Объясни разницу между массой и весом',
+  'Расскажи о любом историческом событии за минуту',
+  'Почему математика нужна в жизни?',
+  'Опиши, как устроен компьютер: от кнопки до рабочего стола',
+  'Что такое экосистема? Приведи пример',
+  'Расскажи о самом полезном навыке, которому ты научился',
+  'Объясни, что такое ДНК',
+  'Почему Земля вращается вокруг Солнца?',
+  'Расскажи о любимом предмете и почему он важен',
+  'Что такое рекурсия в программировании?',
+  'Опиши, как ты провёл прошлые выходные',
+  'Зачем нужны мышцы и как они работают?',
+  'Расскажи о любом географическом объекте',
+  'Что такое энергия? Приведи примеры разных видов',
+  'Объясни, как работает интернет',
+  'Расскажи о правиле русского языка, которое хорошо знаешь',
+  'Почему важно заниматься спортом?',
+  'Что такое биосфера?',
+  'Объясни, как решать линейное уравнение',
+  'Расскажи об изобретении, которое изменило мир',
+  'Что такое сила трения и где она проявляется?',
+  'Опиши строение клетки',
+  'Расскажи о климате своего региона',
+  'Что такое переменная в программировании?',
+  'Почему важно читать книги?'
+];
+let lastTopic=null;
+$('topic-new').addEventListener('click',()=>{
+  let t; do{t=pick(TOPICS);}while(t===lastTopic && TOPICS.length>1);
+  lastTopic=t; $('topic').textContent=t;
+});
+
+makeSpeechTimer({
+  timerEl:'timer-speech',startBtn:'speech-start',pauseBtn:'speech-pause',resetBtn:'speech-reset',
+  fillEl:'fill-speech',plusBtn:'fill-speech-plus',resetFillBtn:'fill-speech-reset',
+  onZero:f=>{ $('topic').textContent=`⏰ Время вышло! Сбоев: ${f}`; markDone('speech'); },
+  onReset:()=>$('topic').textContent='Нажми «Новая тема», чтобы начать'
+});
+
+/* ---------- Предметы ---------- */
+const OBJECTS=[
+  {e:'🍎',n:'Яблоко',h:'Фрукт'},{e:'🚗',n:'Автомобиль',h:'Транспорт'},
+  {e:'📱',n:'Смартфон',h:'Гаджет'},{e:'🪑',n:'Стул',h:'Мебель'},
+  {e:'🌳',n:'Дерево',h:'Растение'},{e:'⌚',n:'Часы',h:'Аксессуар'},
+  {e:'🎒',n:'Рюкзак',h:'Аксессуар'},{e:'🔑',n:'Ключ',h:'Предмет'},
+  {e:'📚',n:'Книга',h:'Печатное изделие'},{e:'🏀',n:'Баскетбольный мяч',h:'Спорт'},
+  {e:'🎸',n:'Гитара',h:'Музыка'},{e:'🍕',n:'Пицца',h:'Еда'},
+  {e:'🚲',n:'Велосипед',h:'Транспорт'},{e:'💡',n:'Лампочка',h:'Электричество'},
+  {e:'🪥',n:'Зубная щётка',h:'Гигиена'},{e:'🧲',n:'Магнит',h:'Физика'},
+  {e:'🔨',n:'Молоток',h:'Инструмент'},{e:'🪟',n:'Окно',h:'Часть здания'},
+  {e:'🧊',n:'Кубик льда',h:'Вода'},{e:'🎂',n:'Торт',h:'Выпечка'},
+  {e:'🧦',n:'Носок',h:'Одежда'},{e:'🪞',n:'Зеркало',h:'Интерьер'},
+  {e:'🧭',n:'Компас',h:'Прибор'},{e:'🔭',n:'Телескоп',h:'Оптика'},
+  {e:'🧪',n:'Пробирка',h:'Лаборатория'},{e:'🪴',n:'Комнатное растение',h:'Флора'},
+  {e:'🎧',n:'Наушники',h:'Аудио'},{e:'🖊️',n:'Ручка',h:'Канцелярия'},
+  {e:'📷',n:'Фотоаппарат',h:'Техника'},{e:'🧳',n:'Чемодан',h:'Багаж'},
+  {e:'🎮',n:'Геймпад',h:'Гейминг'},{e:'🪙',n:'Монета',h:'Деньги'},
+  {e:'🧱',n:'Кирпич',h:'Стройматериал'},{e:'🎨',n:'Краска',h:'Творчество'},
+  {e:'🧵',n:'Нитка с иголкой',h:'Шитьё'},{e:'🪣',n:'Ведро',h:'Ёмкость'},
+  {e:'🧯',n:'Огнетушитель',h:'Безопасность'},{e:'🪜',n:'Лестница',h:'Конструкция'},
+  {e:'🎁',n:'Подарок в коробке',h:'Упаковка'},{e:'🧸',n:'Плюшевый мишка',h:'Игрушка'},
+  {e:'🪁',n:'Воздушный змей',h:'Развлечение'},{e:'❄️',n:'Снежинка',h:'Природа'},
+  {e:'🌂',n:'Зонт',h:'Аксессуар'},{e:'🔋',n:'Батарейка',h:'Источник тока'},
+  {e:'🪛',n:'Отвёртка',h:'Инструмент'},{e:'🧮',n:'Счёты',h:'Арифметика'},
+  {e:'🎻',n:'Скрипка',h:'Музыка'}
+];
+let lastObject=null;
+function newObject(){
+  let o; do{o=pick(OBJECTS);}while(lastObject && o.n===lastObject.n && OBJECTS.length>1);
+  lastObject=o;
+  $('object-emoji').textContent=o.e; $('object-name').textContent=o.n;
+  $('object-hint').textContent='Категория: '+o.h; $('object').classList.remove('live','done');
+}
+$('object-new').addEventListener('click',newObject);
+
+makeSpeechTimer({
+  timerEl:'timer-object',startBtn:'object-start',pauseBtn:'object-pause',resetBtn:'object-reset',
+  fillEl:'fill-object',plusBtn:'fill-object-plus',resetFillBtn:'fill-object-reset',
+  onStart:()=>{ if(!lastObject) newObject(); $('object').classList.add('live'); $('object').classList.remove('done'); },
+  onPause:()=>$('object').classList.remove('live'),
+  onZero:()=>{ $('object').classList.remove('live'); $('object').classList.add('done'); markDone('speech'); },
+  onReset:()=>$('object').classList.remove('live','done')
+});
+
+/* ============================================================
+   ENGLISH QUEST — ДАННЫЕ (ДЛИННЫЕ СЛОЖНЫЕ ТЕКСТЫ B2–C1)
+   ============================================================ */
+const WORDS=[
+  {en:'apple',ru:'яблоко'},{en:'book',ru:'книга'},{en:'cat',ru:'кот'},{en:'dog',ru:'собака'},
+  {en:'house',ru:'дом'},{en:'water',ru:'вода'},{en:'sun',ru:'солнце'},{en:'moon',ru:'луна'},
+  {en:'tree',ru:'дерево'},{en:'friend',ru:'друг'},{en:'school',ru:'школа'},{en:'teacher',ru:'учитель'},
+  {en:'student',ru:'ученик'},{en:'computer',ru:'компьютер'},{en:'phone',ru:'телефон'},{en:'car',ru:'машина'},
+  {en:'road',ru:'дорога'},{en:'city',ru:'город'},{en:'country',ru:'страна'},{en:'money',ru:'деньги'},
+  {en:'time',ru:'время'},{en:'day',ru:'день'},{en:'night',ru:'ночь'},{en:'morning',ru:'утро'},
+  {en:'evening',ru:'вечер'},{en:'food',ru:'еда'},{en:'bread',ru:'хлеб'},{en:'milk',ru:'молоко'},
+  {en:'coffee',ru:'кофе'},{en:'tea',ru:'чай'},{en:'music',ru:'музыка'},{en:'movie',ru:'фильм'},
+  {en:'game',ru:'игра'},{en:'sport',ru:'спорт'},{en:'work',ru:'работа'},{en:'life',ru:'жизнь'},
+  {en:'happy',ru:'счастливый'},{en:'sad',ru:'грустный'},{en:'big',ru:'большой'},{en:'small',ru:'маленький'},
+  {en:'fast',ru:'быстрый'},{en:'slow',ru:'медленный'},{en:'good',ru:'хороший'},{en:'bad',ru:'плохой'},
+  {en:'run',ru:'бежать'},{en:'jump',ru:'прыгать'},{en:'sleep',ru:'спать'},{en:'eat',ru:'есть'},
+  {en:'read',ru:'читать'},{en:'write',ru:'писать'},{en:'speak',ru:'говорить'},{en:'listen',ru:'слушать'},
+  {en:'think',ru:'думать'},{en:'know',ru:'знать'},{en:'learn',ru:'учиться'},{en:'help',ru:'помогать'}
+];
+
+const GAPS=[
+  {s:'If I ___ known about the meeting, I would have attended.',c:'had',o:['had','have','was','did']},
+  {s:'The report ___ by the committee before the deadline.',c:'was submitted',o:['submitted','was submitted','has submitted','is submitting']},
+  {s:'She asked me where I ___.',c:'lived',o:['live','lived','living','am living']},
+  {s:'Not only ___ the exam, but he also got the highest score.',c:'did he pass',o:['he passed','did he pass','he did pass','passed he']},
+  {s:'The project, ___ was completed last year, has already won an award.',c:'which',o:['who','which','what','whose']},
+  {s:'By the time we arrive, the film ___.',c:'will have started',o:['will start','will have started','starts','is starting']},
+  {s:'It is essential that every student ___ the rules.',c:'follow',o:['follows','follow','following','followed']},
+  {s:'Hardly ___ the house when it started to rain.',c:'had I left',o:['I had left','had I left','I left','did I leave']},
+  {s:'The more you practise, ___ you become.',c:'the better',o:['better','the better','more better','the best']},
+  {s:'He spoke as if he ___ an expert on the subject.',c:'were',o:['is','was','were','been']},
+  {s:'___ the bad weather, the event was a great success.',c:'Despite',o:['Although','Despite','However','Even though']},
+  {s:'I wish I ___ more time to travel when I was younger.',c:'had had',o:['had','have had','had had','would have']}
+];
+
+/* ДЛИННЫЕ ТЕКСТЫ ДЛЯ УРОВНЕЙ 4–7 (10–15 предложений каждый) */
+const LONG_TEXTS=[
+  {
+    text:`The concept of artificial intelligence has evolved dramatically over the past century. What began as a philosophical question about whether machines could think has gradually transformed into one of the most influential technologies of our era. Early researchers in the 1950s believed that human-level intelligence could be achieved within a few decades, but the reality turned out to be far more complex. Progress came in waves, with periods of intense enthusiasm followed by so-called "AI winters" when funding dried up and expectations collapsed. Today, modern AI systems excel at specific tasks such as image recognition, language translation, and strategic games, yet they still lack the general reasoning abilities that humans take for granted. Critics argue that current models merely pattern-match without genuine understanding, while optimists point to the rapid pace of improvement as evidence that more profound breakthroughs are imminent. The ethical implications are equally contested: concerns about bias, job displacement, and autonomous weapons sit alongside promises of medical advances and scientific discovery. What is clear is that AI will continue to reshape economies, education, and everyday life in ways that society is only beginning to grasp. Policymakers, technologists, and citizens alike must therefore engage seriously with questions about how these systems should be governed. The choices made in the coming decade will likely determine whether AI becomes a tool for broad human flourishing or a source of new inequalities.`,
+    q:`Which of the following best captures the author's overall stance on artificial intelligence?`,
+    correct:`AI is a powerful but contested development whose ultimate impact depends on the choices society makes now.`,
+    options:[
+      `AI is a powerful but contested development whose ultimate impact depends on the choices society makes now.`,
+      `AI has already surpassed human intelligence and will soon replace most jobs.`,
+      `AI is mostly hype and will never achieve anything truly useful.`,
+      `AI should be banned until its ethical implications are fully resolved.`
+    ]
+  },
+  {
+    text:`Sleep is far more than a passive state of rest; it is an active, highly organised process essential to nearly every system in the human body. During the night, the brain cycles through several distinct stages, each serving different functions. Deep sleep, which predominates in the first half of the night, is critical for physical restoration and the consolidation of certain types of memory. Later stages, particularly rapid eye movement sleep, are associated with emotional processing and creative problem-solving. Chronic sleep deprivation disrupts this delicate architecture and has been linked to a striking range of adverse outcomes. Studies show that people who regularly sleep fewer than six hours per night have a significantly higher risk of cardiovascular disease, obesity, and depression. Cognitive performance also suffers: attention, reaction time, and decision-making all deteriorate, sometimes to a degree comparable to mild intoxication. Despite this evidence, modern culture often treats sleep as optional, glorifying long working hours and late-night screen time. The blue light emitted by devices further suppresses melatonin production, making it harder to fall asleep even when one is exhausted. Experts therefore recommend a consistent bedtime routine, a cool dark bedroom, and at least an hour without screens before sleep. Rebuilding a healthy relationship with sleep may be one of the simplest yet most powerful changes a person can make for their long-term wellbeing.`,
+    q:`What can be inferred from the passage about the relationship between modern culture and sleep?`,
+    correct:`Modern culture tends to undervalue sleep despite strong scientific evidence of its importance.`,
+    options:[
+      `Modern culture tends to undervalue sleep despite strong scientific evidence of its importance.`,
+      `Modern culture has fully embraced sleep science and changed its habits accordingly.`,
+      `Modern culture promotes sleep mainly for economic productivity reasons.`,
+      `Modern culture views sleep as a luxury only available to wealthy people.`
+    ]
+  },
+  {
+    text:`The history of the printing press illustrates how a single technological innovation can reshape an entire civilisation. Before Johannes Gutenberg introduced movable type to Europe in the mid-fifteenth century, books were copied by hand, a slow and expensive process that kept knowledge in the hands of a small elite. Gutenberg's press, combining several existing technologies into a workable system, made it possible to produce books quickly and at a fraction of the previous cost. Within a few decades, printing houses had sprung up in major cities across the continent, and the number of available texts grew exponentially. This explosion of printed material played a central role in the Renaissance, the Reformation, and the Scientific Revolution, each of which depended on the rapid spread of new ideas. Martin Luther's ninety-five theses, for example, would have remained a local dispute without the press to circulate them widely. Yet the technology also provoked anxiety: authorities worried about heresy and sedition, and many countries introduced licensing systems to control what could be published. The tension between the liberating and destabilising effects of new media is not unique to the printing press; similar debates surround the internet today. Understanding this parallel helps us see that the challenges of the digital age are not entirely without precedent. What changes is the speed and scale at which information now travels, but the fundamental questions about access, authority, and truth remain remarkably constant.`,
+    q:`According to the passage, why is the printing press compared to the internet?`,
+    correct:`Both triggered debates about the benefits and dangers of rapidly spreading information.`,
+    options:[
+      `Both triggered debates about the benefits and dangers of rapidly spreading information.`,
+      `Both were invented by the same person in different centuries.`,
+      `Both were immediately accepted by governments without any resistance.`,
+      `Both made handwritten books completely obsolete within a single year.`
+    ]
+  },
+  {
+    text:`Climate change is often discussed in terms of rising temperatures and melting ice caps, but its consequences extend far beyond these visible symptoms. One of the less obvious yet deeply concerning effects is the disruption of ecological relationships that have developed over thousands of years. Many species depend on precise timing: birds migrate when insects emerge, plants flower when pollinators are active, and predators hunt when prey is abundant. As temperatures shift, these synchronised events are falling out of step, a phenomenon scientists call phenological mismatch. A caterpillar may hatch before the birds that feed on it arrive, or a flower may bloom before its pollinator has emerged from hibernation. Such mismatches can ripple through entire food webs, reducing reproductive success and, in extreme cases, driving local populations toward extinction. The problem is compounded by habitat fragmentation, which limits the ability of species to move to more suitable areas as conditions change. Conservation strategies that focus solely on protecting fixed areas may therefore prove inadequate in a rapidly shifting climate. Some researchers advocate for more dynamic approaches, such as creating corridors that allow species to migrate naturally. Others suggest assisted migration, where humans deliberately relocate vulnerable populations. Each option carries risks and uncertainties, and there is no consensus on the best path forward. What is clear is that the window for effective action is narrowing, and decisions made now will echo through ecosystems for generations.`,
+    q:`What is the main idea of the passage?`,
+    correct:`Climate change disrupts the carefully timed relationships between species, requiring new conservation approaches.`,
+    options:[
+      `Climate change disrupts the carefully timed relationships between species, requiring new conservation approaches.`,
+      `Climate change mainly affects polar regions and has little impact on other ecosystems.`,
+      `Assisted migration is the only viable solution to climate-related ecological disruption.`,
+      `Phenological mismatch is a natural cycle that ecosystems can easily adapt to.`
+    ]
+  },
+  {
+    text:`The phenomenon known as the "attention economy" describes a world in which human attention has become a scarce and fiercely contested resource. Technology companies design products specifically to capture and hold this attention, using techniques borrowed from behavioural psychology and neuroscience. Infinite scrolling, autoplay features, and variable-ratio reward schedules — the same mechanism that makes slot machines addictive — are all engineered to keep users engaged for as long as possible. The business model is straightforward: the more time users spend on a platform, the more advertising revenue it generates. Critics argue that this model externalises its costs onto users in the form of reduced concentration, increased anxiety, and weakened social relationships. Studies have shown that heavy smartphone use is associated with poorer sleep, lower academic performance, and higher rates of depressive symptoms, particularly among adolescents. Defenders of the industry counter that these technologies also provide unprecedented access to information, social connection, and creative tools. They argue that the problem lies not in the technology itself but in how individuals choose to use it. This debate mirrors earlier anxieties about television and video games, suggesting that each generation tends to moralise about the media of its youth. Nevertheless, the scale and sophistication of modern attention-capturing design are arguably unprecedented, and many experts believe that individual willpower alone is insufficient to resist it. Regulatory proposals range from banning certain design features for children to requiring platforms to offer chronological feeds by default. Whether such measures will be effective, or merely symbolic, remains to be seen.`,
+    q:`Which statement would the author most likely agree with?`,
+    correct:`The attention economy poses genuine risks that may require regulatory, not just individual, solutions.`,
+    options:[
+      `The attention economy poses genuine risks that may require regulatory, not just individual, solutions.`,
+      `The attention economy is entirely beneficial and should be left unregulated.`,
+      `The attention economy is a myth; people have full control over their technology use.`,
+      `The attention economy only affects adults and has no impact on adolescents.`
+    ]
+  },
+  {
+    text:`The discovery of the structure of DNA in 1953 is often presented as a triumph of pure scientific curiosity, but the reality was more complicated and more human. James Watson and Francis Crick are credited with the breakthrough, yet their work depended crucially on data produced by others, most notably Rosalind Franklin and Maurice Wilkins at King's College London. Franklin's X-ray diffraction images, particularly the famous "Photo 51," provided the key evidence that DNA had a helical structure. Watson and Crick used this data, shown to them without Franklin's knowledge or consent, to build their double-helix model. Franklin died of ovarian cancer in 1958, and the Nobel Prize awarded in 1962 could not be given posthumously; whether she would have shared it had she lived remains a subject of debate. The episode raises enduring questions about credit, collaboration, and gender bias in science. Franklin's contribution was minimised for decades, and she was often referred to dismissively in Watson's memoir. Only in recent years has her role been properly acknowledged in textbooks and public narratives. The story also illustrates how scientific progress is rarely the work of isolated geniuses; it is typically a collective, sometimes messy, endeavour. Recognising this complexity does not diminish the achievement but rather makes it more honest and, in a sense, more inspiring. It reminds us that behind every elegant theory are real people with real conflicts, and that the history of science is as much about human relationships as it is about ideas.`,
+    q:`What is the author's primary purpose in this passage?`,
+    correct:`To present a more nuanced account of a famous scientific discovery and its human dimensions.`,
+    options:[
+      `To present a more nuanced account of a famous scientific discovery and its human dimensions.`,
+      `To prove that Watson and Crick did not deserve any credit for their work.`,
+      `To argue that the Nobel Prize should be abolished.`,
+      `To claim that Rosalind Franklin single-handedly discovered DNA.`
+    ]
+  }
+];
+
+const MAIN_IDEA_TEXTS=[
+  {
+    text:`The concept of neuroplasticity has fundamentally changed our understanding of the human brain. For much of the twentieth century, scientists believed that the brain's structure was essentially fixed after childhood, and that damage to specific areas resulted in permanent loss of function. This view has been overturned by decades of research showing that the brain continues to reorganise itself throughout life. When one region is damaged, other areas can sometimes take over its functions, a process that underlies much of rehabilitation after stroke. Learning new skills, from playing an instrument to speaking a foreign language, physically alters the brain's wiring, strengthening some connections while pruning others. Even meditation and mindfulness practices have been shown to produce measurable changes in brain structure, particularly in areas associated with attention and emotional regulation. These findings have profound implications for education, medicine, and personal development. They suggest that abilities once thought to be innate may actually be cultivated through sustained practice. They also offer hope to patients with neurological conditions, showing that recovery is often possible even when it seems unlikely. At the same time, neuroplasticity is not unlimited: there are constraints imposed by age, genetics, and the nature of the injury. Understanding both the potential and the limits of the brain's adaptability remains one of the most exciting frontiers in modern neuroscience.`,
+    q:`What is the main idea of this text?`,
+    correct:`The brain remains capable of structural change throughout life, with significant implications for learning and recovery.`,
+    options:[
+      `The brain remains capable of structural change throughout life, with significant implications for learning and recovery.`,
+      `Neuroplasticity means the brain can fully recover from any injury at any age.`,
+      `The brain stops developing after childhood and cannot be changed.`,
+      `Meditation is the only proven way to alter brain structure.`
+    ]
+  },
+  {
+    text:`The global decline of insect populations, sometimes called the "insect apocalypse," has alarmed ecologists in recent years. Studies from multiple continents report dramatic reductions in the biomass of flying insects, with some showing drops of more than seventy percent over just a few decades. The causes are complex and interconnected. Intensive agriculture, with its heavy use of pesticides and removal of hedgerows and wildflowers, has destroyed the habitats many species depend on. Light pollution disorients nocturnal insects and disrupts their reproduction. Climate change alters the seasonal cues that insects rely on, while invasive species compete with native ones for resources. The consequences extend far beyond the insects themselves. Insects pollinate the majority of flowering plants, including many crops that feed humanity. They form the base of food webs that support birds, amphibians, and small mammals. They decompose organic matter and recycle nutrients back into the soil. Without them, ecosystems would collapse in ways that are difficult to predict but almost certainly catastrophic. Yet insects rarely capture public sympathy in the way that charismatic mammals do, and conservation funding for them remains disproportionately low. Reversing the decline will require systemic changes in how we farm, build, and light our cities. It will also require a shift in cultural attitudes, recognising that these small creatures are not pests to be eliminated but essential partners in the web of life.`,
+    q:`What is the main idea of this text?`,
+    correct:`Insect populations are declining rapidly due to multiple human causes, with potentially catastrophic ecological consequences.`,
+    options:[
+      `Insect populations are declining rapidly due to multiple human causes, with potentially catastrophic ecological consequences.`,
+      `Insects are pests that should be controlled to protect agriculture.`,
+      `The decline of insects is a natural cycle that will reverse on its own.`,
+      `Only climate change is responsible for the decline of insect populations.`
+    ]
+  },
+  {
+    text:`The rise of remote work, accelerated by the global pandemic of 2020, has prompted a fundamental rethinking of where and how we work. Proponents argue that remote work offers unprecedented flexibility, eliminates commuting time, and allows companies to hire talent from anywhere in the world. Employees often report higher job satisfaction and better work-life balance when given the autonomy to manage their own schedules. For employers, reduced office space can mean significant cost savings, and some studies suggest that productivity remains stable or even improves in remote settings. However, the picture is not uniformly positive. Remote work can blur the boundaries between professional and personal life, leading to longer hours and difficulty disconnecting. Collaboration and spontaneous creativity, which often arise from informal office interactions, may suffer when teams are distributed. Junior employees, in particular, may miss out on the mentorship and social learning that occur naturally in a shared workplace. There are also concerns about equity: remote work is largely available to knowledge workers, while service, manufacturing, and healthcare employees must continue to work on-site. The long-term outcome is likely to be a hybrid model, combining the flexibility of remote work with the social and collaborative benefits of in-person interaction. Designing such models effectively will be one of the key organisational challenges of the coming decade.`,
+    q:`What is the main idea of this text?`,
+    correct:`Remote work offers significant benefits but also real drawbacks, pointing toward a hybrid future.`,
+    options:[
+      `Remote work offers significant benefits but also real drawbacks, pointing toward a hybrid future.`,
+      `Remote work is universally better than office work and should replace it entirely.`,
+      `Remote work is a temporary trend that will disappear once the pandemic ends.`,
+      `Only senior employees benefit from remote work arrangements.`
+    ]
+  },
+  {
+    text:`The philosophical thought experiment known as the "trolley problem" has become a staple of discussions about ethics and, more recently, about artificial intelligence. In its classic form, a runaway trolley is heading toward five people tied to the track; you can pull a lever to divert it onto a side track, where it will kill one person instead. Most people say they would pull the lever, choosing to save five lives at the cost of one. But variations of the scenario complicate this intuition. What if you had to push a large person onto the track to stop the trolley? Most people refuse, even though the arithmetic is the same. Philosophers have used these contrasts to explore the difference between consequentialist ethics, which judge actions by their outcomes, and deontological ethics, which focus on the nature of the act itself. The thought experiment has gained new relevance with the development of autonomous vehicles, which may one day face split-second decisions with life-or-death consequences. How should such machines be programmed, and who should decide? Should they minimise total harm, or should they prioritise the safety of their passengers? There are no easy answers, and the trolley problem reminds us that ethical reasoning is rarely as clean as a mathematical equation. It forces us to confront the uncomfortable reality that moral choices often involve trade-offs with no fully satisfactory resolution.`,
+    q:`What is the main idea of this text?`,
+    correct:`The trolley problem reveals the complexity of moral reasoning, especially as it applies to emerging technologies.`,
+    options:[
+      `The trolley problem reveals the complexity of moral reasoning, especially as it applies to emerging technologies.`,
+      `The trolley problem has a single correct answer that philosophers have agreed upon.`,
+      `Autonomous vehicles should always prioritise the safety of their passengers.`,
+      `Consequentialist ethics is clearly superior to deontological ethics.`
+    ]
+  }
+];
+
+const HEADINGS=[
+  {
+    p:[`The development of written language represents one of the most significant cognitive leaps in human history. Before writing, knowledge could only be transmitted orally, which limited its accuracy and reach. Stories, laws, and technical knowledge had to be memorised and recited, a process that inevitably introduced distortions over time. The invention of writing, first in Mesopotamia around 3400 BCE, allowed information to be stored externally and accessed across generations. This transformation enabled the accumulation of knowledge on an unprecedented scale. Administrative records, literary works, and scientific observations could now be preserved with a fidelity that oral transmission could never match. Writing also changed the way people thought: the ability to review and revise one's own words encouraged more complex and structured reasoning. Over the centuries, writing systems evolved from pictographs to alphabets, each adaptation making literacy more accessible. The spread of writing was not uniform, however; many societies developed it independently, while others adopted it through contact with neighbours. Today, as digital communication reshapes how we write and read, we are living through another transformation whose full consequences are not yet clear.`,
+       `The ocean covers more than seventy percent of the Earth's surface and contains roughly ninety-seven percent of the planet's water. Despite its vastness, much of the ocean remains unexplored: more than eighty percent of the seafloor has never been mapped in detail. The deep sea, in particular, is an extreme environment characterised by crushing pressure, near-freezing temperatures, and complete darkness. Yet life thrives there in forms that challenge our assumptions about what is biologically possible. Hydrothermal vents, discovered only in the late 1970s, support entire ecosystems based not on sunlight but on chemical energy. Giant tube worms, blind shrimp, and strange bacteria flourish in conditions that would be lethal to most surface organisms. The ocean also plays a crucial role in regulating the Earth's climate, absorbing heat and carbon dioxide from the atmosphere. This buffering capacity has slowed the pace of climate change, but it comes at a cost: warming waters, acidification, and deoxygenation are already disrupting marine ecosystems. Protecting the ocean is therefore not just an environmental concern but a prerequisite for human survival.`,
+       `The history of vaccination is a story of gradual scientific progress punctuated by moments of dramatic breakthrough. Edward Jenner's use of cowpox to protect against smallpox in 1796 is often cited as the beginning of immunology, but the practice of variolation — deliberately infecting people with a mild form of smallpox — predates him by centuries and was used in Asia and the Middle East. Louis Pasteur's work in the nineteenth century established the theoretical basis for vaccines, showing that weakened pathogens could confer immunity without causing disease. The twentieth century saw the development of vaccines against polio, measles, tetanus, and many other diseases, saving countless lives. The eradication of smallpox in 1980 remains one of the greatest achievements in public health. More recently, mRNA vaccine technology, developed over decades and deployed at scale during the COVID-19 pandemic, has opened new possibilities for rapid vaccine design. Despite these successes, vaccination faces ongoing challenges, including vaccine hesitancy, unequal global access, and the emergence of new pathogens. The future of immunology will likely involve personalised vaccines, broader protection against variant strains, and continued efforts to overcome logistical and social barriers to distribution.`,
+       `The concept of universal basic income, or UBI, has gained renewed attention in recent years as automation and artificial intelligence raise concerns about the future of work. The idea is simple: every citizen receives a regular, unconditional payment from the government, sufficient to cover basic needs. Proponents argue that UBI would reduce poverty, simplify welfare systems, and give people the freedom to pursue education, caregiving, or creative work without the pressure of immediate financial survival. Several pilot programmes around the world have tested versions of this idea, with mixed but often promising results. Participants in some studies reported improved mental health, better educational outcomes for their children, and increased entrepreneurial activity. Critics, however, raise concerns about cost, inflation, and the possibility that UBI could reduce the incentive to work. They also point out that the amount needed to make a real difference is substantial, and funding it would require significant tax increases or cuts to other public services. The debate over UBI ultimately reflects deeper questions about the social contract, the meaning of work, and the kind of society we want to build in an age of rapid technological change.`],
+    h:[`The Invention and Impact of Writing`,`The Unexplored Depths of the Ocean`,`The Evolution of Vaccination`,`Universal Basic Income and the Future of Work`,`The History of the Printing Press`,`The Rise of Social Media`],
+    c:[`The Invention and Impact of Writing`,`The Unexplored Depths of the Ocean`,`The Evolution of Vaccination`,`Universal Basic Income and the Future of Work`]
+  },
+  {
+    p:[`The human microbiome — the vast community of microorganisms living in and on our bodies — has emerged as one of the most exciting areas of medical research. For most of modern medicine's history, microbes were viewed primarily as enemies to be eliminated with antibiotics and antiseptics. This perspective is now being revised as scientists discover that many of these organisms are essential to our health. The gut microbiome, in particular, influences digestion, immune function, and even mental health through the so-called gut-brain axis. Disruptions to this microbial ecosystem have been linked to conditions ranging from obesity and diabetes to depression and autoimmune diseases. Researchers are exploring whether modifying the microbiome, through probiotics, dietary changes, or even faecal transplants, could treat or prevent these conditions. The field is still young, and many claims remain preliminary, but the potential is enormous. Understanding the microbiome also challenges the idea of the individual as a single organism: we are, in a real sense, walking ecosystems.`,
+       `Space exploration has always been driven by a mixture of scientific curiosity, geopolitical competition, and commercial ambition. The early space race between the United States and the Soviet Union was primarily a Cold War contest, but it produced genuine scientific achievements, from satellite communications to detailed images of other planets. After the Apollo missions, public interest waned and budgets shrank, but the last two decades have seen a revival. Private companies like SpaceX and Blue Origin have dramatically reduced the cost of launching payloads into orbit, opening possibilities that were previously unimaginable. Plans for crewed missions to Mars, lunar bases, and asteroid mining are no longer pure science fiction. At the same time, the proliferation of satellites raises concerns about space debris and the militarisation of orbit. The legal framework governing space, largely based on treaties from the 1960s, is increasingly inadequate for the realities of the twenty-first century. How humanity manages this new era of space activity will shape not only our technological future but also our relationship with the cosmos.`,
+       `The philosophy of Stoicism, founded in ancient Greece and developed in Rome, has experienced a remarkable revival in contemporary culture. Stoics such as Epictetus, Seneca, and Marcus Aurelius argued that the key to a good life lies not in controlling external events but in mastering one's own responses to them. Virtue, they claimed, is the only true good, and external things like wealth, health, and reputation are "indifferents" — preferable but not essential to happiness. This perspective has obvious appeal in an age of uncertainty and rapid change, and many modern readers find in Stoicism a practical guide to resilience. Cognitive-behavioural therapy, one of the most evidence-based forms of psychotherapy, draws explicitly on Stoic ideas about the relationship between thoughts and emotions. Critics, however, argue that Stoicism can be misinterpreted as encouraging passive acceptance of injustice, or as dismissing legitimate emotions as irrational. The challenge for contemporary Stoics is to preserve the core insights of the tradition while engaging honestly with its limitations and historical context.`,
+       `The global food system is simultaneously one of humanity's greatest achievements and one of its most pressing problems. On the one hand, agricultural productivity has increased dramatically over the past century, and the proportion of the world's population suffering from chronic hunger has declined. On the other hand, the methods used to achieve this productivity have come at enormous environmental cost. Industrial agriculture is a major driver of deforestation, water depletion, soil degradation, and greenhouse gas emissions. The overuse of antibiotics in livestock farming contributes to the rise of drug-resistant bacteria. Meanwhile, the distribution of food remains deeply unequal: roughly a third of all food produced is wasted, while hundreds of millions of people remain undernourished. Addressing these challenges will require changes at every level, from individual dietary choices to international trade policies. Innovations such as vertical farming, lab-grown meat, and precision agriculture offer promising tools, but they must be deployed within a broader framework that prioritises sustainability and equity over sheer volume of production.`],
+    h:[`The Human Microbiome and Health`,`The New Era of Space Exploration`,`The Modern Revival of Stoicism`,`Challenges in the Global Food System`,`The History of the Internet`,`The Future of Nuclear Energy`],
+    c:[`The Human Microbiome and Health`,`The New Era of Space Exploration`,`The Modern Revival of Stoicism`,`Challenges in the Global Food System`]
+  }
+];
+
+const TF_TEXTS=[
+  {
+    text:`The placebo effect is one of the most fascinating and poorly understood phenomena in medicine. It occurs when a patient experiences a real improvement in their condition after receiving a treatment that has no active therapeutic ingredient, simply because they believe the treatment will work. The effect has been documented across a wide range of conditions, from pain and depression to Parkinson's disease and irritable bowel syndrome. Brain imaging studies have shown that placebos can trigger the release of endorphins and dopamine, producing measurable physiological changes. The magnitude of the placebo effect varies considerably between individuals and conditions, and it is influenced by factors such as the patient's expectations, the perceived credibility of the treatment, and the quality of the relationship with the healthcare provider. Some researchers argue that the placebo effect should be viewed not as a nuisance to be controlled in clinical trials but as a genuine therapeutic resource to be harnessed ethically. Others caution that deliberately deceiving patients, even for their benefit, violates fundamental principles of medical ethics. The debate highlights a deeper tension in medicine between the objective biology of disease and the subjective experience of the patient.`,
+    s:[
+      {x:`The placebo effect only works for psychological conditions.`,c:false},
+      {x:`Brain imaging has shown that placebos can produce real physiological changes.`,c:true},
+      {x:`All patients respond to placebos in the same way.`,c:false},
+      {x:`There is ongoing ethical debate about whether placebos should be used deliberately in treatment.`,c:true},
+      {x:`The placebo effect was first discovered in the twentieth century.`,c:false},
+      {x:`The quality of the relationship with the healthcare provider can influence the strength of the placebo effect.`,c:true}
+    ]
+  },
+  {
+    text:`The concept of "deep time" — the idea that the Earth is billions of years old and that human history occupies only a tiny fraction of that span — is difficult for most people to grasp intuitively. Human cognition evolved to deal with timescales of days, seasons, and lifetimes, not millions or billions of years. Yet understanding deep time is essential to fields ranging from geology and evolutionary biology to climate science. The methods used to establish the Earth's age are diverse and mutually reinforcing. Radiometric dating measures the decay of radioactive isotopes in rocks, providing absolute ages for geological events. The fossil record shows a clear sequence of life forms, from simple single-celled organisms to the complex ecosystems of today. Ice cores from Antarctica and Greenland contain trapped air bubbles that preserve a record of atmospheric composition going back hundreds of thousands of years. Together, these lines of evidence converge on an Earth that is approximately 4.5 billion years old, with life emerging at least 3.5 billion years ago. The recognition of deep time was one of the great intellectual revolutions of the eighteenth and nineteenth centuries, and it continues to shape how we understand our place in the natural world.`,
+    s:[
+      {x:`Human cognition is naturally well-suited to understanding timescales of billions of years.`,c:false},
+      {x:`Radiometric dating is one of the methods used to determine the age of the Earth.`,c:true},
+      {x:`The fossil record shows complex life forms appearing before simple ones.`,c:false},
+      {x:`Ice cores can provide information about past atmospheric composition.`,c:true},
+      {x:`The Earth is approximately 4.5 million years old.`,c:false},
+      {x:`The concept of deep time emerged as a significant intellectual development in the eighteenth and nineteenth centuries.`,c:true}
+    ]
+  },
+  {
+    text:`The phenomenon of "culture shock" describes the disorientation and anxiety that people often experience when they move to a culture significantly different from their own. First described by anthropologist Kalervo Oberg in the 1960s, culture shock is typically understood as a process with several stages. The initial "honeymoon" phase is characterised by excitement and fascination with the new culture. This is often followed by a period of frustration and irritation, as differences in language, social norms, and daily routines become sources of stress. Over time, most people adjust and develop strategies for navigating the new environment, entering a phase of gradual adaptation. In the final stage, they may feel comfortable and even at home in the new culture, though they may still experience occasional moments of disorientation. Culture shock is not limited to international migrants; it can also affect people moving between regions of the same country, or even between different social groups. The intensity of culture shock depends on many factors, including the degree of difference between the cultures, the individual's personality, and the level of social support available. Recognising culture shock as a normal and temporary process can help people cope with it more effectively.`,
+    s:[
+      {x:`Culture shock only affects people who move to a different country.`,c:false},
+      {x:`The "honeymoon" phase of culture shock is typically the first stage.`,c:true},
+      {x:`Everyone experiences culture shock in exactly the same way.`,c:false},
+      {x:`Culture shock was first described in the 1960s by Kalervo Oberg.`,c:true},
+      {x:`The final stage of culture shock means a person never experiences any further disorientation.`,c:false},
+      {x:`The intensity of culture shock can be influenced by the level of social support available.`,c:true}
+    ]
+  }
+];
+
+/* ============================================================
+   ENGLISH QUEST — ЛОГИКА
+   7 уровней: слово → аудио → грамматика → длинный текст+вопрос →
+   главная мысль → заголовки → правда/ложь/не сказано
+   ============================================================ */
+const LEVELS=7;
+
+let quest={level:0,items:[],ex:null,answered:false,ok:0,bad:0,heads:{},tfs:{}};
+
+function makeExercise(level){
+  switch(level){
+    case 0:{ const w=pick(WORDS);
+      return {type:'translate',q:w.ru,correct:w.en,
+        options:shuffle([w.en,...shuffle(WORDS.filter(x=>x.en!==w.en)).slice(0,3).map(x=>x.en)])}; }
+    case 1:{ const w=pick(WORDS);
+      return {type:'listening',word:w.en,correct:w.ru,
+        options:shuffle([w.ru,...shuffle(WORDS.filter(x=>x.ru!==w.ru)).slice(0,3).map(x=>x.ru)])}; }
+    case 2:{ const g=pick(GAPS);
+      return {type:'gap',sentence:g.s,correct:g.c,options:shuffle(g.o)}; }
+    case 3:{ const t=pick(LONG_TEXTS);
+      return {type:'long',text:t.text,q:t.q,correct:t.correct,options:shuffle(t.options)}; }
+    case 4:{ const m=pick(MAIN_IDEA_TEXTS);
+      return {type:'idea',text:m.text,q:m.q,correct:m.c,options:shuffle(m.o)}; }
+    case 5:{ const h=pick(HEADINGS);
+      return {type:'headings',paragraphs:h.p,headings:shuffle(h.h),correct:h.c}; }
+    case 6:{ const t=pick(TF_TEXTS);
+      return {type:'tf',text:t.text,statements:t.s}; }
+  }
+}
+
+const DIFF_LABELS=['A2 · Разминка','A2 · Аудирование','B1 · Грамматика','B2 · Чтение','B2 · Главная мысль','C1 · Заголовки','C1 · True/False/NG'];
+
+function questIntro(){
+  $('quest-lvl').textContent='Введение';
+  $('quest-diff').textContent='B2–C1';
+  $('quest-cnt').textContent=`0 / ${LEVELS}`;
+  $('quest-bar').style.width='0%';
+  $('quest-body').innerHTML=`
+    <div class="center">
+      <span class="big">🗺️</span>
+      <h3>Квест из 7 уровней</h3>
+      <p>Слово → аудирование → грамматика → длинный текст → главная мысль → заголовки → правда/ложь.<br>
+         Уровни 4–7 — тексты по 10–15 предложений, вопросы на вывод и анализ.</p>
+      <p class="muted">🔥 Огонёк загорится, когда за день сделаешь <b>и квест, и речь</b>.</p>
+      <button class="btn btn-primary btn-lg" id="quest-begin">▶ Начать квест</button>
+    </div>`;
+  $('quest-begin').addEventListener('click',startQuest);
+}
+
+function startQuest(){
+  Sound.init();
+  quest={level:0,items:[],ex:null,answered:false,ok:0,bad:0,heads:{},tfs:{}};
+  for(let i=0;i<LEVELS;i++) quest.items.push(makeExercise(i));
+  renderLevel();
+}
+
+function renderLevel(){
+  const ex=quest.ex=quest.items[quest.level];
+  quest.answered=false; quest.heads={}; quest.tfs={};
+
+  $('quest-lvl').textContent=`Уровень ${quest.level+1}`;
+  $('quest-diff').textContent=DIFF_LABELS[quest.level]||'';
+  $('quest-cnt').textContent=`${quest.level} / ${LEVELS}`;
+  $('quest-bar').style.width=(quest.level/LEVELS*100)+'%';
+
+  let html='';
+
+  if(ex.type==='translate'){
+    html=`<div class="ex-label"><span class="lvl">Level 1</span> · Переведи на английский</div>
+          <div class="ex-q big">${esc(ex.q)}</div>${optionsHtml(ex.options)}`;
+  }
+  if(ex.type==='listening'){
+    html=`<div class="ex-label"><span class="lvl">Level 2</span> · Аудирование</div>
+          <div style="text-align:center">
+            <button class="audio" id="audio-play">🔊</button>
+            <div class="muted">Послушай и выбери перевод</div>
+          </div>${optionsHtml(ex.options)}`;
+  }
+  if(ex.type==='gap'){
+    html=`<div class="ex-label"><span class="lvl">Level 3</span> · Заполни пропуск (сложная грамматика)</div>
+          <div class="ex-q sentence">${esc(ex.sentence)}</div>${optionsHtml(ex.options)}`;
+  }
+  if(ex.type==='long'||ex.type==='idea'){
+    const label=ex.type==='long'?'<span class="lvl">Level 4</span> · Прочитай и сделай вывод':'<span class="lvl">Level 5</span> · Главная мысль';
+    html=`<div class="ex-label">${label}</div>
+          <div class="reading">${ex.text.split('. ').map(s=>`<p>${esc(s.endsWith('.')?s:s+'.')}</p>`).join('')}</div>
+          <div class="ex-q">${esc(ex.q)}</div>${optionsHtml(ex.options)}`;
+  }
+  if(ex.type==='headings'){
+    html=`<div class="ex-label"><span class="lvl">Level 6</span> · Расставь заголовки (2 лишних)</div>
+          <p class="muted" style="margin-bottom:12px">Каждому абзацу — свой заголовок. Два заголовка лишние.</p>`+
+      ex.paragraphs.map((p,i)=>`
+        <div class="para">
+          <div class="n">Абзац ${i+1}</div>
+          <p>${esc(p)}</p>
+          <div class="chips">
+            ${ex.headings.map(h=>`<button class="hchip" data-p="${i}" data-h="${esc(h)}">${esc(h)}</button>`).join('')}
+          </div>
+        </div>`).join('')+
+      `<div class="row"><button class="btn btn-primary btn-lg" id="check-heads" disabled>✓ Проверить</button></div>`;
+  }
+  if(ex.type==='tf'){
+    html=`<div class="ex-label"><span class="lvl">Level 7</span> · True / False / Not Given</div>
+          <div class="reading">${ex.text.split('. ').map(s=>`<p>${esc(s.endsWith('.')?s:s+'.')}</p>`).join('')}</div>
+          <p class="muted" style="margin-bottom:10px">True — утверждение верно. False — противоречит тексту. Not Given — в тексте нет информации.</p>`+
+      ex.statements.map((s,i)=>`
+        <div class="tf">
+          <span>${i+1}. ${esc(s.x)}</span>
+          <div class="pair">
+            <button class="tfb" data-i="${i}" data-v="true">True</button>
+            <button class="tfb" data-i="${i}" data-v="false">False</button>
+            <button class="tfb" data-i="${i}" data-v="ng">Not Given</button>
+          </div>
+        </div>`).join('')+
+      `<div class="row"><button class="btn btn-primary btn-lg" id="check-tf" disabled>✓ Проверить</button></div>`;
+  }
+
+  $('quest-body').innerHTML=`
+    <div class="ex">
+      ${html}
+      <div class="fb" id="fb"></div>
+      <div class="next" id="next">
+        <button class="btn btn-mint btn-lg" id="next-btn">
+          ${quest.level===LEVELS-1?'🏁 Завершить квест':'Далее →'}
+        </button>
+      </div>
+    </div>`;
+
+  bindLevel(ex);
+  if(ex.type==='listening') setTimeout(()=>speak(ex.word),400);
+}
+
+function optionsHtml(opts){
+  return `<div class="opts">${opts.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+}
+
+function bindLevel(ex){
+  $('quest-body').querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>answerSingle(btn,ex));
+  });
+  const ap=$('audio-play');
+  if(ap) ap.addEventListener('click',()=>speak(ex.word));
+  $('quest-body').querySelectorAll('.hchip').forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      if(quest.answered) return;
+      const p=chip.dataset.p;
+      chip.parentElement.querySelectorAll('.hchip').forEach(c=>c.classList.remove('sel'));
+      chip.classList.add('sel');
+      quest.heads[p]=chip.dataset.h;
+      if(Object.keys(quest.heads).length===ex.paragraphs.length) $('check-heads').disabled=false;
+    });
+  });
+  const ch=$('check-heads');
+  if(ch) ch.addEventListener('click',()=>checkHeadings(ex));
+  $('quest-body').querySelectorAll('.tfb').forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(quest.answered) return;
+      const i=b.dataset.i;
+      b.parentElement.querySelectorAll('.tfb').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+      quest.tfs[i]=b.dataset.v;
+      if(Object.keys(quest.tfs).length===ex.statements.length) $('check-tf').disabled=false;
+    });
+  });
+  const ct=$('check-tf');
+  if(ct) ct.addEventListener('click',()=>checkTf(ex));
+  $('next-btn').addEventListener('click',()=>{
+    quest.level++;
+    quest.level>=LEVELS?questFinish():renderLevel();
+  });
+}
+
+function levelResult(good,text){
+  quest.answered=true;
+  const fb=$('fb');
+  if(good){ quest.ok++; Sound.correct(); fb.className='fb show ok'; fb.textContent='🎉 '+text; }
+  else    { quest.bad++; Sound.wrong();  fb.className='fb show no'; fb.textContent=text; }
+  $('next').classList.add('show');
+}
+
+function answerSingle(btn,ex){
+  if(quest.answered) return;
+  const chosen=btn.dataset.v;
+  const good=chosen===ex.correct;
+  btn.parentElement.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.v===ex.correct) b.classList.add('ok');
+    else if(b===btn) b.classList.add('no');
+  });
+  levelResult(good,good?'Правильно!':'Правильный ответ: '+ex.correct);
+}
+
+function checkHeadings(ex){
+  if(quest.answered) return;
+  let good=true;
+  ex.paragraphs.forEach((_,i)=>{
+    const chosen=quest.heads[i],right=ex.correct[i];
+    $('quest-body').querySelectorAll(`.hchip[data-p="${i}"]`).forEach(c=>{
+      c.disabled=true;
+      if(c.dataset.h===right) c.classList.add('ok');
+      else if(c.dataset.h===chosen){ c.classList.add('no'); good=false; }
+    });
+    if(chosen!==right) good=false;
+  });
+  levelResult(good,good?'Все заголовки на месте!':'Есть ошибки. Зелёные — верные заголовки.');
+}
+
+function checkTf(ex){
+  if(quest.answered) return;
+  let good=true;
+  ex.statements.forEach((s,i)=>{
+    const chosen=quest.tfs[i];
+    const right=s.c===true?'true':s.c===false?'false':'ng';
+    $('quest-body').querySelectorAll(`.tfb[data-i="${i}"]`).forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.v===right) b.classList.add('ok');
+      else if(b.dataset.v===chosen) b.classList.add('no');
+    });
+    if(chosen!==right) good=false;
+  });
+  levelResult(good,good?'Все ответы верны!':'Есть ошибки. Зелёные — верные ответы.');
+}
+
+function questFinish(){
+  $('quest-lvl').textContent='Завершено';
+  $('quest-diff').textContent='C1';
+  $('quest-cnt').textContent=`${LEVELS} / ${LEVELS}`;
+  $('quest-bar').style.width='100%';
+  markDone('english');
+  Sound.finish();
+  const bothDone=streak.speechDone&&streak.englishDone;
+  $('quest-body').innerHTML=`
+    <div class="center">
+      <span class="big trophy">🏆</span>
+      <h3>Квест пройден!</h3>
+      <div class="scores">
+        <div class="score"><b style="color:var(--mint)">${quest.ok}</b><span>верно</span></div>
+        <div class="score"><b style="color:var(--coral)">${quest.bad}</b><span>ошибок</span></div>
+        <div class="score"><b>${LEVELS}</b><span>уровней</span></div>
+      </div>
+      <p class="muted">${bothDone
+        ?'🔥 Оба задания сделаны — огонёк вырос!'
+        :'✅ Английский зачтён. Осталось упражнение на речь — и огонёк вырастет.'}</p>
+      <button class="btn btn-primary btn-lg" id="quest-again">🔄 Пройти ещё раз</button>
+    </div>`;
+  $('quest-again').addEventListener('click',startQuest);
+}
+
+/* ============================================================
+   КНОПКИ ЗВУКА + СТАРТ
+   ============================================================ */
+function paintSound(){
+  $('sound-toggle').textContent=Sound.enabled?'🔊':'🔇';
+  $('sound-vol').value=Math.round(Sound.volume*100);
+}
+$('sound-toggle').addEventListener('click',()=>{ Sound.toggle(); paintSound(); });
+$('sound-vol').addEventListener('input',e=>Sound.setVolume(e.target.value/100));
+
+(function init(){
+  paintSound();
+  streakOnLoad();
+  questIntro();
+})();
+</script>
+</body>
+</html>
